@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "service/poststation",
+]
+resolver = "2"
+
+# The profile that 'cargo dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "fat"
+debug = "line-tables-only"
+strip = "debuginfo"
+incremental = false
