@@ -13,19 +13,17 @@ anyhow      = "1.0.89"
 clap        = { version = "4.5.19", features = ["derive"] }
 directories = "5.0.1"
 rand = "0.8.5"
-serde_json  = "1.0.128"
+serde_json  = { workspace = true }
 
 [dependencies.postcard-rpc]
-version = "0.11.0"
+workspace = true
 features = ["use-std"]
 
 [dependencies.poststation-api-icd]
-path = "../../crates/poststation-api-icd"
-version = "0.4.0"
+workspace = true
 
 [dependencies.poststation-sdk]
-path = "../poststation-sdk"
-version = "0.4.0"
+workspace = true
 
 [dependencies.tokio]
 version = "1.37.0"
@@ -38,9 +36,9 @@ features = [
 ]
 
 [dependencies.postcard]
-version = "1.1.0"
+workspace = true
 features = ["experimental-derive", "use-std"]
 
 [dependencies.uuid]
-version = "1.10.0"
+workspace = true
 features = ["v7", "serde"]

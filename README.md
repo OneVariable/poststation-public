@@ -6,9 +6,16 @@ Public server, libraries, and utilities for using `poststation`. Repo highlights
 
 These are crates that are depended on by other parts of this repository,
 and are not typically intended to be used directly by users of Poststation.
-This includes `crates/poststation-api-icd`, which contains types
-used to communicate with the Poststation server on the host side,
-and the Poststation server.
+
+Some crates of particular interest are:
+
+- `poststation-api-icd`: Contains types used to communicate
+  with the Poststation server on the host side
+  and the Poststation server.
+- `poststation-cli`: Contains the CLI to interact with the Poststation server.
+- `poststation-sdk`: Contains the SDK to communicate with the Poststation server
+  from a host program.
+- `poststation-server`: Contains the Poststation server and TUI.
 
 ## `examples/`
 
@@ -22,11 +29,6 @@ This folder is intended to contain up-to-date templates that can be used to
 start a project. You should generally be able to copy the directory, rename
 the projects, and use that as the beginning of your Poststation compatible
 project.
-
-## `tools/`
-
-This folder contains tools that end-users are expected to be used by developers
-working with Poststation.
 
 ## License
 
