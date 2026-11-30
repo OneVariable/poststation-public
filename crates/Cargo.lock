@@ -1915,7 +1915,7 @@ dependencies = [
  "postcard-dyn",
  "postcard-rpc",
  "postcard-schema",
- "poststation-api-icd 0.3.0",
+ "poststation-api-icd",
  "poststation-fw-icd",
  "poststation-sim-icd",
  "rand",
@@ -1941,21 +1941,6 @@ dependencies = [
 
 [[package]]
 name = "poststation-api-icd"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a18c91a09884c2f598ccfe4cdda4226858ed22cedb7af5212943dc7ba40f2cd5"
-dependencies = [
- "chrono",
- "postcard-rpc",
- "postcard-schema",
- "schemars",
- "serde",
- "serde_json",
- "uuid",
-]
-
-[[package]]
-name = "poststation-api-icd"
 version = "0.4.0"
 dependencies = [
  "chrono",
@@ -1976,7 +1961,7 @@ dependencies = [
  "directories",
  "postcard",
  "postcard-rpc",
- "poststation-api-icd 0.4.0",
+ "poststation-api-icd",
  "poststation-sdk",
  "rand",
  "serde_json",
@@ -2004,7 +1989,7 @@ dependencies = [
  "postcard-dyn",
  "postcard-rpc",
  "postcard-schema",
- "poststation-api-icd 0.4.0",
+ "poststation-api-icd",
  "rustls 0.23.21",
  "serde",
  "tokio",

@@ -73,8 +73,8 @@ features = [
 ]
 
 [dependencies.poststation-api-icd]
+workspace = true
 features = ["schemars-v0_8"]
-version = "0.3.0"
 
 [dependencies.poststation-fw-icd]
 workspace = true
