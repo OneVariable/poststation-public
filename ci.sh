@@ -40,12 +40,17 @@ cargo check \
 
 # SDK crate
 cargo check \
-    --manifest-path tools/poststation-sdk/Cargo.toml \
+    --manifest-path crates/poststation-sdk/Cargo.toml \
     --profile ci
 
 # CLI tool
 cargo build \
-    --manifest-path tools/poststation-cli/Cargo.toml \
+    --manifest-path crates/poststation-cli/Cargo.toml \
+    --profile ci
+
+# Server
+cargo build \
+    --manifest-path crates/poststation-server/service/poststation/Cargo.toml \
     --profile ci
 
 ## Templates
