@@ -1,4 +1,8 @@
-use std::{net::SocketAddr, path::{Path, PathBuf}, time::Instant};
+use std::{
+    net::SocketAddr,
+    path::{Path, PathBuf},
+    time::Instant,
+};
 
 use anyhow::bail;
 use clap::{command, Parser, Subcommand};
@@ -6,7 +10,8 @@ use device::{device_cmds, Device};
 use directories::ProjectDirs;
 use postcard_rpc::host_client::{EndpointReport, TopicReport};
 use poststation_sdk::{
-    connect, connect_insecure, connect_with_ca_pem, schema::schema::owned::OwnedDataModelType, ConnectError, PoststationClient
+    connect, connect_insecure, connect_with_ca_pem, schema::schema::owned::OwnedDataModelType,
+    ConnectError, PoststationClient,
 };
 
 mod device;

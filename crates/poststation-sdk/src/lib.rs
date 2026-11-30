@@ -35,9 +35,9 @@ use tokio::{
     net::TcpStream,
 };
 
+pub use postcard_dyn::Value;
 pub use postcard_schema as schema;
 pub use poststation_api_icd as icd;
-pub use postcard_dyn::Value;
 use tokio_rustls::TlsConnector;
 
 // ---

@@ -11,11 +11,10 @@
 
 #![cfg_attr(not(feature = "use-std"), no_std)]
 
-
 #[allow(unused_imports)]
 use postcard_rpc::{endpoint, topic};
-use serde::{Serialize, Deserialize};
 use postcard_schema::Schema;
+use serde::{Deserialize, Serialize};
 
 /// # Unique ID
 ///
@@ -36,7 +35,12 @@ use postcard_schema::Schema;
 pub mod unique_id {
     use super::*;
     pub type UniqueId = u64;
-    endpoint!(GetUniqueIdEndpoint, (), UniqueId, "poststation/unique_id/get");
+    endpoint!(
+        GetUniqueIdEndpoint,
+        (),
+        UniqueId,
+        "poststation/unique_id/get"
+    );
 }
 
 /// # Bridging
@@ -60,7 +64,12 @@ pub mod bridging {
     // endpoint!(Host2BridgeEndpoint, ProxyMessage<'a>, ProxyResult, "poststation/host/to/bridge");
 
     #[cfg(feature = "use-std")]
-    endpoint!(Host2BridgeEndpoint, ProxyMessage, ProxyResult, "poststation/host/to/bridge");
+    endpoint!(
+        Host2BridgeEndpoint,
+        ProxyMessage,
+        ProxyResult,
+        "poststation/host/to/bridge"
+    );
 
     // TODO: The topic! macro doesn't support borrowing
     // #[cfg(not(feature = "use-std"))]
@@ -70,7 +79,6 @@ pub mod bridging {
     topic!(Bridge2HostTopic, ProxyMessage, "poststation/bridge/to/host");
 
     topic!(BridgeTableTopic, BridgeTable, "poststation/bridge/table");
-
 
     /// A device Unique ID, stored as a little-endian array of bytes
     pub type UniqueIdBytes = [u8; 8];
@@ -117,5 +125,4 @@ pub mod bridging {
     }
 
     pub type ProxyResult = Result<(), ProxyError>;
-
 }

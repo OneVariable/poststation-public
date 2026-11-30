@@ -18,7 +18,6 @@ pub mod simulator {
         pub temp: f64,
     }
 
-
     endpoints! {
         list = ENDPOINT_LIST;
         | EndpointTy            | RequestTy     | ResponseTy    | Path                          |
@@ -47,10 +46,10 @@ pub mod simulator {
 
 /// The `interface_tester` module is used for `--interface-testers` usage
 pub mod interface_tester {
-    use std::collections::HashMap;
     use postcard_rpc::{endpoints, topics, TopicDirection};
     use postcard_schema::Schema;
     use serde::{Deserialize, Serialize};
+    use std::collections::HashMap;
 
     // ------
     pub type OptString = Option<String>;

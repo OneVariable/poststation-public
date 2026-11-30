@@ -25,8 +25,8 @@ use poststation_api_icd::postsock::{Anchor, Direction};
 use rcgen::{BasicConstraints, Certificate, CertificateParams, IsCa, KeyPair, KeyUsagePurpose};
 use serde::{de::DeserializeOwned, Serialize};
 use state_types::{
-    Certificates, DeviceState, EndpointKey, LogKey, ObservedDevice, ObservedState,
-    Serial64, TopicKey, TopicKeySPKPrefix, EndpointKeyPrefix,
+    Certificates, DeviceState, EndpointKey, EndpointKeyPrefix, LogKey, ObservedDevice,
+    ObservedState, Serial64, TopicKey, TopicKeySPKPrefix,
 };
 use tokio::sync::RwLock;
 use tracing_serde_structured::{
@@ -605,7 +605,9 @@ impl Devices {
         let prefix = TopicKeySPKPrefix { serial, path, key };
         let prefix = postcard::to_stdvec(&prefix).unwrap();
         let txn = self.db.read_tx();
-        self.table.topics_in().collect_last_n_prefix(&txn, &prefix, ct)
+        self.table
+            .topics_in()
+            .collect_last_n_prefix(&txn, &prefix, ct)
     }
 
     pub fn most_recent_endpoints(
@@ -614,10 +616,7 @@ impl Devices {
         path: &str,
         ct: usize,
     ) -> Vec<(EndpointKey, Vec<u8>)> {
-        let prefix = EndpointKeyPrefix {
-            serial,
-            path,
-        };
+        let prefix = EndpointKeyPrefix { serial, path };
         let prefix = postcard::to_stdvec(&prefix).unwrap();
         let txn = self.db.read_tx();
         self.table
