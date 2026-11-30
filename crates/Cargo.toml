@@ -1,0 +1,42 @@
+[workspace]
+members = [
+    "poststation-api-icd",
+    "poststation-cli",
+    "poststation-fw-icd",
+    "poststation-sdk",
+    "poststation-server/service/poststation",
+    "poststation-sim-icd",
+]
+resolver = "2"
+
+[workspace.dependencies]
+postcard   = "1.1.0"
+postcard-dyn = "0.2"
+postcard-rpc  = "0.11.0"
+postcard-schema = "0.2.0"
+schemars = "0.8"
+serde = { version = "1.0", default-features = false }
+serde_json = "1.0"
+uuid = "1.10"
+
+poststation-api-icd = { path = "poststation-api-icd" }
+poststation-fw-icd = { path = "poststation-fw-icd" }
+poststation-sdk = { path = "poststation-sdk" }
+poststation-sim-icd = { path = "poststation-sim-icd" }
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
+
+[profile.ci]
+inherits = "dev"
+debug = false
+strip = true
+debug-assertions = true
+overflow-checks = true
+lto = false
+panic = 'unwind'
+incremental = false
+codegen-units = 256
+rpath = false

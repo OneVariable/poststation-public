@@ -1,0 +1,37 @@
+[package]
+name = "poststation-api-icd"
+version = "0.4.0"
+edition = "2021"
+repository = "https://github.com/OneVariable/poststation-util"
+authors = ["James Munns <james@onevariable.com>"]
+description = "API types for poststation"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+chrono = { version = "0.4.38", features = ["serde"] }
+postcard-schema = { workspace = true, features = ["chrono-v0_4", "postcard-derive", "use-std", "uuid-v1_0"] }
+serde = { workspace = true }
+
+[dependencies.serde_json]
+workspace = true
+optional = true
+
+[dependencies.postcard-rpc]
+workspace = true
+features = [
+    "use-std",
+]
+
+[dependencies.uuid]
+workspace = true
+features = ["v7", "serde"]
+
+[dependencies.schemars]
+workspace = true
+optional = true
+features = ["uuid1"]
+
+[features]
+default = ["rest-api"]
+rest-api = ["schemars-v0_8", "serde_json"]
+schemars-v0_8 = ["dep:schemars"]

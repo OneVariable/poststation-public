@@ -1,0 +1,44 @@
+[package]
+name = "poststation-cli"
+# This version of the CLI tested with poststation v0.14.0
+version = "0.4.3"
+edition = "2021"
+authors = ["James Munns <james@onevariable.com>"]
+description = "A CLI tool for poststation"
+repository = "https://github.com/OneVariable/poststation-util"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow      = "1.0.89"
+clap        = { version = "4.5.19", features = ["derive"] }
+directories = "5.0.1"
+rand = "0.8.5"
+serde_json  = { workspace = true }
+
+[dependencies.postcard-rpc]
+workspace = true
+features = ["use-std"]
+
+[dependencies.poststation-api-icd]
+workspace = true
+
+[dependencies.poststation-sdk]
+workspace = true
+
+[dependencies.tokio]
+version = "1.37.0"
+features = [
+    "rt-multi-thread",
+    "macros",
+    "time",
+    "net",
+    "io-util",
+]
+
+[dependencies.postcard]
+workspace = true
+features = ["experimental-derive", "use-std"]
+
+[dependencies.uuid]
+workspace = true
+features = ["v7", "serde"]

@@ -1,0 +1,13 @@
+[package]
+name = "poststation-sim-icd"
+version = "0.1.0"
+edition = "2021"
+authors = ["James Munns <james@onevariable.com>"]
+description = "The simulator interface definition for Poststation"
+repository = "https://github.com/OneVariable/poststation-util"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+postcard-rpc = { workspace = true }
+postcard-schema = { workspace = true, features = ["derive", "use-std"] }
+serde = { workspace = true, features = ["derive", "std"] }
